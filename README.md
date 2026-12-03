@@ -131,7 +131,19 @@ If dfu-util reports `LIBUSB_ERROR_NOT_SUPPORTED`, use Zadig once to bind the STM
 
 ## Prototype implementation
 
-The first USB-microphone implementation plan is in [USB Microphone to ADC/DAC Prototype](docs/USB_MICROPHONE_ADC_PROTOTYPE.md). It defines the bring-up sequence, TinyUSB integration, audio ring buffer, DAC/ADC loopback, diagnostics, and acceptance tests for the next firmware engineer.
+The first USB-microphone implementation plan is in [USB Microphone to ADC/DAC Prototype](docs/USB_MICROPHONE_ADC_PROTOTYPE.md).
+
+The initial firmware now includes:
+
+- TinyUSB USB Host UAC support for UAC 1/UAC 2 capture devices.
+- A fixed 48 kHz, S16LE mono/stereo microphone path.
+- A 4096-frame lock-free PCM ring buffer.
+- A 48 kHz TIM6-driven DAC1/PA4 output.
+- A PA0 ADC1 DMA meter and loopback diagnostic buffer.
+- USB1 OTG_HS/PA11-PA12 wiring for the H723 controller.
+- PG7 health indication: slow 100 ms-on/900 ms-off blink when disconnected, fast toggle when a UAC device is mounted but not streaming, and solid-on while PCM capture is streaming.
+
+The USB microphone is digital; it does not pass through the MCU ADC. PA0 is only for the DAC-to-ADC analog verification loopback. A 25 MHz HSE and PA11/PA12 USB1 pins are assumptions that must be verified against the exact board schematic.
 
 ## Debugging
 

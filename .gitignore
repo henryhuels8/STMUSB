@@ -6,7 +6,6 @@
 
 # Downloaded tool binaries and dependencies
 /tools/
-/lib/
 
 # Compiled artifacts
 *.elf

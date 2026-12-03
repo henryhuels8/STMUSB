@@ -699,7 +699,33 @@ Do not add the following until this milestone passes:
 - File-system storage.
 - UI controls.
 
-## 20. Definition of done
+## 20. LED interpretation and minimum physical test
+
+PG7 now gives a debugger-free USB status:
+
+- **One 100 ms flash every second:** no supported microphone is mounted.
+- **Fast continuous blink:** an Audio Class device is mounted, but capture is not running or its format is unsupported.
+- **Solid on:** TinyUSB has started 48 kHz S16LE capture successfully.
+
+Solid PG7 proves only that capture was started. It does not prove continuous PCM, correct timing, or analog output. The next definite checks are:
+
+1. Connect PA4 to an oscilloscope or a scope input protected by the board's 12-bit DAC range.
+2. Speak into the microphone.
+3. Verify the PA4 waveform becomes non-DC and changes with the voice.
+4. Route PA4 through a voltage divider into PA0 only if PA4 and PA0 ground and voltage levels are safe.
+5. Confirm ADC RMS and peak change with the microphone.
+
+Before any USB wiring, verify the board markings and schematic; software cannot prove all required hardware connections. At minimum, identify:
+
+- 25 MHz or another crystal frequency.
+- USB VBUS power switching or direct 5 V routing.
+- PA11/PA12 or the connector's actual D+/D- nets.
+- USB1 OTG HS/USB2 OTG FS controller assignments.
+- Whether USB-C data pins require CC resistors or a USB-A breakout is safer.
+
+Do not connect a PC to the board while it is in USB Host firmware. The microphone is the USB device; the STM32 is the host. Flash this firmware through DFU or ST-Link, then reset and connect the microphone to the board's USB connector.
+
+## 21. Definition of done
 
 This prototype is complete only when:
 
